@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lezione 1 — Sanità Pubblica ed Economia Sanitaria</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #f2eadc;
+      --ink-navy: #0f2942;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(15, 41, 66, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #1e293b;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Barlow Semi Condensed', sans-serif;
+    }
+
+    .font-formula {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Card con bordo pulito e accenti colore */
+    .study-card {
+      background: #fffdf9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: 0 3px 10px rgba(15, 41, 66, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .study-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 41, 66, 0.11);
+    }
+
+    /* Evidenziazioni personalizzate */
+    .hl-green {
+      background-color: #dcfce7;
+      color: #14532d;
+      padding: 0.05em 0.35em;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .hl-gray {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      padding: 0.05em 0.35em;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    /* Pulsanti azione mini (Lente & AI) */
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .icon-pill:hover {
+      transform: scale(1.08);
+    }
+
+    /* Animazione Modal */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-box {
+      transform: scale(0.95) translateY(8px);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.active .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Drawer domande e note */
+    .drawer-grid {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .drawer-grid.open {
+      grid-template-rows: 1fr;
+    }
+    .drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Pulse microfono */
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(225, 29, 72, 0); }
+    }
+    .mic-recording {
+      animation: micPulse 1.4s infinite;
+      background-color: #e11d48 !important;
+      color: #ffffff !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 lg:px-8">
+
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- HEADER PULITO: SOLO TITOLO -->
+    <header class="bg-[#0f2942] text-white rounded-2xl px-6 py-5 shadow-md border-b-4 border-[#38bdf8]">
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-center sm:text-left">
+        Lezione 1 — Sanità Pubblica ed Economia Sanitaria
+      </h1>
+    </header>
+
+    <!-- SEZIONE 1: ARCHITETTURA DEL SISTEMA SANITARIO & PRIORITÀ (Tema Blu Oceano) -->
+    <section class="space-y-3.5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-[#1d548a] text-white font-display font-bold text-base flex items-center justify-center">1</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0f2942]">Architettura del Sistema Sanitario e Logiche di Intervento</h2>
+      </div>
+
+      <!-- Le 3 Colonne Portanti -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <!-- Colonna 1 -->
+        <div class="study-card border-t-4 border-t-[#15803d] p-4 flex flex-col justify-between gap-2" data-topic="colonna_prevenzione">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-display font-bold text-sm">1</span>
+              <h3 class="font-display font-bold text-lg text-[#0f2942]">Prevenzione Collettiva</h3>
+            </div>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Prima colonna portante: tutela della salute della comunità intervenendo sui fattori di rischio prima che insorga la malattia.
+          </p>
+        </div>
+
+        <!-- Colonna 2 -->
+        <div class="study-card border-t-4 border-t-[#1d548a] p-4 flex flex-col justify-between gap-2" data-topic="colonna_ospedale">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 font-display font-bold text-sm">2</span>
+              <h3 class="font-display font-bold text-lg text-[#0f2942]">Ospedale</h3>
+            </div>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Seconda colonna portante: gestione delle acuzie e delle prestazioni ad elevata complessità clinica e tecnologica.
+          </p>
+        </div>
+
+        <!-- Colonna 3 -->
+        <div class="study-card border-t-4 border-t-[#b45309] p-4 flex flex-col justify-between gap-2" data-topic="colonna_territorio">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 font-display font-bold text-sm">3</span>
+              <h3 class="font-display font-bold text-lg text-[#0f2942]">Assistenza Territoriale</h3>
+            </div>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Terza colonna portante: assistenza sanitaria primaria capillarizzata, prossima al cittadino, integrata con prevenzione e ospedale.
+          </p>
+        </div>
+      </div>
+
+      <!-- Medicina d'Attesa vs Medicina d'Iniziativa -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="study-card border-l-4 border-l-slate-500 p-4 space-y-2" data-topic="medicina_attesa">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">⏳ Medicina d’Attesa</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Approccio tradizionale ospedaliero e ambulatoriale: il medico <strong>attende</strong> che il paziente prenoti la visita o "bussi" perché ha già sviluppato un bisogno o un sintomo acuto.
+          </p>
+        </div>
+
+        <div class="study-card border-l-4 border-l-[#15803d] bg-emerald-50/40 p-4 space-y-2" data-topic="medicina_iniziativa">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#14532d]">🚀 Medicina d’Iniziativa</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <span class="hl-green">Recluta proattivamente</span> i cittadini prima che diventino malati o si aggravino. <span class="hl-gray">Caso Covid:</span> mortalità medici/infermieri in Lombardia 5-6× superiore al Veneto per carenza iniziale di DPI sul territorio.
+          </p>
+        </div>
+      </div>
+
+      <!-- Algoritmo delle Priorità Sanitarie (Su un rigo compatto, zero frecce, zero scroll) -->
+      <div class="study-card bg-[#0f2942] text-white border-[#0f2942] p-4 space-y-2.5" data-topic="algoritmo_priorita">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-[#0f2942] font-bold text-xs uppercase tracking-wider">Algoritmo Priorità</span>
+            <span class="text-xs text-slate-300">Superamento dell’utopia L. 833/78 con risorse limitate</span>
+          </div>
+          <div class="card-actions shrink-0" data-dark="true"></div>
+        </div>
+        <div class="font-formula text-xs sm:text-sm lg:text-base bg-white/10 rounded-xl px-3.5 py-2.5 border border-white/15 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center">
+          <span class="text-amber-300 font-bold">PRIORITÀ</span>
+          <span>=</span>
+          <span><strong class="text-sky-300">Morbosità</strong> <span class="text-xs text-slate-300">(incidenza/prevalenza)</span></span>
+          <span class="text-rose-400 font-bold">&times;</span>
+          <span><strong class="text-sky-300">Impatto Sociale</strong> <span class="text-xs text-slate-300">(morti, costi, disagi)</span></span>
+          <span class="text-rose-400 font-bold">&times;</span>
+          <span><strong class="text-emerald-300">Fattibilità</strong> <span class="text-xs text-slate-300">(capacità d'intervento)</span></span>
+        </div>
+      </div>
+
+      <!-- Metafore Organizzative -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="study-card border-l-4 border-l-[#15803d] p-4 space-y-1.5" data-topic="bruco_foglia">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">🐛 Sindrome del Bruco sulla Foglia</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Il medico chiuso nel proprio ambulatorio/corsia ignora che la foglia vive grazie a <span class="hl-green">ramo, tronco e radici</span> (la macro-organizzazione). Da solo non sopravvive.
+          </p>
+        </div>
+
+        <div class="study-card border-l-4 border-l-[#1d548a] p-4 space-y-1.5" data-topic="orologio_svizzero">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">⌚ Orologio Svizzero vs Sanità</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            In sanità (cit. Di Stanislao) le "rotelline" non sono ingranaggi meccanici ma <span class="hl-green">uomini pensanti dotati di libertà</span>: occorre coordinare raccordi verticali, orizzontali e matriciali.
+          </p>
+        </div>
+
+        <div class="study-card border-l-4 border-l-[#b45309] p-4 space-y-1.5" data-topic="budget">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">📊 Metodologia del Budget</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <span class="hl-green">Pool di risorse (monetizzabili e non)</span> messe a disposizione previa contrattazione e condivisione per raggiungere obiettivi assistenziali precisi e misurabili.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: PUBLIC HEALTH E LE 3 E (Tema Verde Salvia) -->
+    <section class="space-y-3.5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-[#15803d] text-white font-display font-bold text-base flex items-center justify-center">2</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0f2942]">Public Health, le "3 E" e Svolte Storiche</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+        <!-- Le 3 E -->
+        <div class="lg:col-span-7 study-card border-t-4 border-t-[#15803d] p-4 space-y-3" data-topic="tre_e">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-lg text-[#0f2942]">⚖️ Public Health e le "3 E" della Qualità</h3>
+              <p class="text-xs text-slate-600">Prevenzione, promozione della salute ed equità sociale in sviluppo sostenibile.</p>
+            </div>
+            <div class="card-actions shrink-0"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="rounded-xl bg-sky-50 border border-sky-200 p-3">
+              <div class="font-bold text-sm text-[#1d548a]">1. Efficienza</div>
+              <p class="text-xs text-slate-700 mt-1">Massimi risultati con il minimo consumo di risorse. <em>(Privato + Pubblico)</em></p>
+            </div>
+            <div class="rounded-xl bg-sky-50 border border-sky-200 p-3">
+              <div class="font-bold text-sm text-[#1d548a]">2. Efficacia</div>
+              <p class="text-xs text-slate-700 mt-1">Capacità reale di raggiungere l’obiettivo di salute. <em>(Privato + Pubblico)</em></p>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border-2 border-emerald-400 p-3">
+              <div class="font-bold text-sm text-[#14532d]">3. Equità ★</div>
+              <p class="text-xs text-slate-800 mt-1">Pari opportunità di accesso e salute per tutti. <span class="hl-green">Solo Sanità Pubblica</span>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interventi Storici + Dr Knock -->
+        <div class="lg:col-span-5 flex flex-col gap-3.5">
+          <div class="study-card border-l-4 border-l-slate-600 p-4 space-y-1.5" data-topic="interventi_storici">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-display font-bold text-lg text-[#0f2942]">💧 3 Svolte sulla Speranza di Vita</h3>
+              <div class="card-actions shrink-0"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <span class="hl-gray">1) Trattamento acque</span> (catena oro-fecale), <span class="hl-gray">2) Vaccinazioni</span> (meglio convincere che imporre), <span class="hl-gray">3) Antibiotici</span> (in Italia dal 1942-45; oggi sfida antibiotico-resistenza).
+            </p>
+          </div>
+
+          <div class="study-card border-l-4 border-l-[#be123c] p-4 space-y-1.5" data-topic="dr_knock">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-display font-bold text-lg text-[#0f2942]">🎭 Dr. Knock &amp; Conflitto d’Interessi</h3>
+              <div class="card-actions shrink-0"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Critica sociologica: il medico "conserva il malato" cronicizzandolo. Va gestito guadagnando quando il paziente sta bene (<span class="hl-green">sapere, saper fare, saper essere</span>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 3: FONDAMENTI DI ECONOMIA SANITARIA E SCAMBIO (Tema Ambra) -->
+    <section class="space-y-3.5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-[#b45309] text-white font-display font-bold text-base flex items-center justify-center">3</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0f2942]">Scarsità di Risorse, Beni vs Servizi e Moneta</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <!-- Scarsità e Valutazione -->
+        <div class="study-card border-t-4 border-t-[#b45309] p-4 space-y-2" data-topic="economia_scarsita">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">⚖️ Scarsità &amp; Scelte</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            L’economia studia le <span class="hl-green">scelte in condizioni di scarsità di risorse</span> (spazi, personale, tecnologie, soldi, tempo). In sanità si valuta il rapporto <strong>costi-rischi / benefici</strong> (anche sociali, non solo monetari).
+          </p>
+        </div>
+
+        <!-- Beni vs Servizi -->
+        <div class="study-card border-t-4 border-t-[#1d548a] p-4 space-y-2" data-topic="beni_servizi">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">📦 Beni vs Servizi</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>Beni (A. Smith):</strong> tangibili, stoccabili, trasportabili (es. farmaci).<br/>
+            <strong>Servizi:</strong> prestazioni immateriali che richiedono <span class="hl-green">contestualità</span> tra erogatore e fruitore (eccezione: <strong>telemedicina</strong>).
+          </p>
+        </div>
+
+        <!-- Bisogno -> Domanda -> Offerta -->
+        <div class="study-card border-t-4 border-t-[#15803d] p-4 space-y-2" data-topic="bisogno_domanda_offerta">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">🔄 Bisogno ➔ Domanda ➔ Offerta</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Il <strong>bisogno</strong> (cresce con cultura ed esempi, es. protesi d’anca vs bastone) diventa <strong>domanda</strong> solo se il paziente conosce l’<strong>offerta</strong> e questa è <span class="hl-green">accessibile</span> (distanza e costi).
+          </p>
+        </div>
+      </div>
+
+      <!-- Scambio, Finanziario vs Economico, Evoluzione Moneta -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+        <div class="study-card border-l-4 border-l-[#b45309] p-4 space-y-2" data-topic="scambio_finanziario_economico">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">🤝 Scambio: Finanziario vs Economico</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>Baratto:</strong> richiede contemporaneità dei bisogni. <strong>Mercante:</strong> media tra domanda e offerta. <strong>Banca:</strong> supera spazio e tempo.<br/>
+            <span class="hl-green">Finanziario</span> = solo soldi | <span class="hl-green">Economico</span> = soldi + risorse (tempo, personale).
+          </p>
+        </div>
+
+        <div class="study-card border-l-4 border-l-[#4338ca] p-4 space-y-2" data-topic="evoluzione_moneta">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">🪙 Evoluzione del Bene di Scambio</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Conchiglie, sale, oro (piccolo, non deperibile) ➔ monete di <strong>Re Creso</strong> ➔ <strong>Lettera di cambio</strong> (Sallustio Bandini, Siena) ➔ banconota cinese ➔ <strong>Nixon (1971)</strong>: sganciamento dall’oro, valore legato alla forza economica dello Stato.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 4: CONTABILITÀ SANITARIA E CLASSIFICAZIONE DEI COSTI (Tema Indaco) -->
+    <section class="space-y-3.5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-[#4338ca] text-white font-display font-bold text-base flex items-center justify-center">4</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0f2942]">Grandezze Economiche e Classificazione dei Costi</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+        <!-- Grandezze Economiche -->
+        <div class="lg:col-span-5 study-card border-t-4 border-t-[#4338ca] p-4 space-y-2" data-topic="grandezze_economiche">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">💰 Spesa, Costo, Prezzo, Ricavo</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5">
+            <li><strong>Spesa:</strong> esborso monetario per acquistare fattori produttivi.</li>
+            <li><strong>Costo:</strong> valore delle risorse (anche non monetarie) consumate per produrre.</li>
+            <li><strong>Prezzo:</strong> <span class="font-formula text-xs bg-indigo-50 px-1.5 py-0.5 rounded">Costo + Guadagno</span> (sottocosto solo temporaneo).</li>
+            <li><strong>Ricavo:</strong> entrate totali | <strong>Utile/Profitto:</strong> <span class="font-formula text-xs bg-indigo-50 px-1.5 py-0.5 rounded">Ricavi − Costi</span>.</li>
+            <li><strong>Risparmio:</strong> reddito non speso subito | <strong>Lucro:</strong> guadagno illecito.</li>
+          </ul>
+        </div>
+
+        <!-- Tipologie di Costi -->
+        <div class="lg:col-span-7 study-card border-t-4 border-t-[#0f2942] p-4 space-y-2.5" data-topic="tipologie_costi">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">🧮 Tipologie di Costi (Focus Esame)</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+              <span class="font-bold text-[#0f2942]">Diretti (Speciali) vs Indiretti (Comuni):</span>
+              <p class="text-slate-600 text-xs mt-0.5">Specifici della singola produzione vs condivisi da tutto il sistema (da ripartire).</p>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-300 p-2.5">
+              <span class="font-bold text-amber-900">Fissi vs Variabili ★:</span>
+              <p class="text-slate-700 text-xs mt-0.5">Costanti (affitto, segretari) vs proporzionali ai volumi (siringhe, mascherine).</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+              <span class="font-bold text-[#0f2942]">Totali, Medio, Unitario:</span>
+              <p class="text-slate-600 text-xs mt-0.5">CT = Fissi + Variabili | CM = CT / N° unità | CU = Diretto + quota Indiretto.</p>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-300 p-2.5">
+              <span class="font-bold text-emerald-900">Marginale (Costo / Beneficio) ★:</span>
+              <p class="text-slate-700 text-xs mt-0.5">Variazione per ogni unità extra (es. oltre 10 visite/die i costi fissi sono coperti).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 5: ATTORI, SISTEMI ECONOMICI E ANOMALIE DEL MERCATO SANITARIO (Tema Corallo) -->
+    <section class="space-y-3.5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-[#be123c] text-white font-display font-bold text-base flex items-center justify-center">5</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#0f2942]">Attori, Sistemi Economici e Anomalie della Sanità</h2>
+      </div>
+
+      <!-- Attori & Liberismo vs Socialismo -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="study-card border-l-4 border-l-[#4338ca] p-4 space-y-2" data-topic="attori_economia">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">👥 Attori e Ruoli dell’Economia</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>Famiglie</strong> (consumano e offrono lavoro/capitali) e <strong>Imprese</strong> (es. ASL: producono beni/servizi). Tre funzioni: <span class="hl-green">Proprietà</span> (mezzi), <span class="hl-green">Lavoro</span> (es. chirurgo) e <span class="hl-green">Organizzazione</span> (manager). Il libero professionista le riunisce tutte.
+          </p>
+        </div>
+
+        <div class="study-card border-l-4 border-l-[#b45309] p-4 space-y-2" data-topic="liberismo_socialismo">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-display font-bold text-lg text-[#0f2942]">🏛️ Liberismo vs Socialismo &amp; Bobbio</h3>
+            <div class="card-actions shrink-0"></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>Liberismo</strong> (USA, Svizzera): prezzi dal mercato, antitrust, rischio inflazione. <strong>Socialismo</strong> (Marx/Engels): mezzi allo Stato, prezzi dai costi, economia pianificata. <em>Bobbio:</em> libertà e uguaglianza vanno bilanciate (cfr. <em>Rerum Novarum</em>).
+          </p>
+        </div>
+      </div>
+
+      <!-- Monopolio vs Monopsonio (ESTAR) -->
+      <div class="study-card border-l-4 border-l-[#0f2942] p-4 space-y-2" data-topic="monopolio_monopsonio">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-display font-bold text-lg text-[#0f2942]">⚖️ Alterazioni di Mercato: Monopolio vs Monopsonio (ESTAR)</h3>
+          <div class="card-actions shrink-0"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+          <div class="rounded-xl bg-slate-50 p-3 border border-slate-200">
+            <strong>Monopolio:</strong> <span class="hl-green">1 solo produttore</span> (o cartello) decide il prezzo di un bene essenziale (es. vecchio monopolio statale sale/tabacchi).
+          </div>
+          <div class="rounded-xl bg-rose-50/70 p-3 border border-rose-200">
+            <strong>Monopsonio:</strong> <span class="hl-green">1 solo compratore</span> decide quantità e prezzo tramite gara (es. ASL o <strong>ESTAR</strong> in Toscana che centralizza gli acquisti regionali).
+          </div>
+        </div>
+      </div>
+
+      <!-- Le 6 Anomalie del Mercato nella Sanità -->
+      <div class="study-card border-t-4 border-t-[#be123c] p-4 sm:p-5 space-y-3" data-topic="anomalie_sanita">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="font-display font-bold text-xl text-[#be123c]">🚨 Le 6 Anomalie del Mercato nella Sanità (Domanda Frequente)</h3>
+            <p class="text-xs text-slate-600">Perché in sanità non possono valere le regole pure del libero mercato:</p>
+          </div>
+          <div class="card-actions shrink-0"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-3">
+            <div class="font-bold text-[#0f2942]">1. Asimmetria informativa &amp; Agenzia</div>
+            <p class="text-slate-700 text-xs mt-1">Il paziente non sa giudicare di cosa ha bisogno né la qualità tecnica (la valuta da cibo/pulizia). Il medico fa da <em>agente</em>; rischio illecito: <span class="hl-green">comparaggio</span>.</p>
+          </div>
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-3">
+            <div class="font-bold text-[#0f2942]">2. Impossibilità di scelta in urgenza</div>
+            <p class="text-slate-700 text-xs mt-1">In emergenza il paziente non può confrontare prezzi o strutture: non esiste libera scelta di mercato.</p>
+          </div>
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-3">
+            <div class="font-bold text-[#0f2942]">3. Domanda indotta da intermediario</div>
+            <p class="text-slate-700 text-xs mt-1">Non decide il consumatore ma un terzo (il medico), che orienta esami, terapie e costi in base a scienza ed etica.</p>
+          </div>
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-3">
+            <div class="font-bold text-[#0f2942]">4. Indeterminatezza della guarigione</div>
+            <p class="text-slate-700 text-xs mt-1">Difficile definire l’esito; l’Ordine <span class="hl-green">vieta di subordinare la parcella al risultato</span> (obbligazione di mezzi, non di risultato).</p>
+          </div>
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-3">
+            <div class="font-bold text-[#0f2942]">5. Domanda tendenzialmente infinita</div>
+            <p class="text-slate-700 text-xs mt-1">Più aumenta la speranza di vita (es. post-antibiotici), più emergono patologie croniche (es. diabete) e nuovi bisogni.</p>
+          </div>
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-3">
+            <div class="font-bold text-[#0f2942]">6. Salute come bene primario</div>
+            <p class="text-slate-700 text-xs mt-1">Interesse vitale dello Stato: un cittadino malato non produce e non paga le tasse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PULSANTI IN FONDO: DOMANDE E NOTE -->
+    <footer class="pt-2 pb-10 space-y-4">
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button id="btnDomande" onclick="toggleSection('drawerDomande', 'btnDomande')" class="px-6 py-3 rounded-xl font-display font-bold text-lg bg-[#0f2942] text-white border-2 border-[#0f2942] hover:bg-[#1d548a] transition shadow-md cursor-pointer flex items-center gap-2">
+          <span>❓</span> Domande
+        </button>
+
+        <button id="btnNote" onclick="toggleSection('drawerNote', 'btnNote')" class="px-6 py-3 rounded-xl font-display font-bold text-lg bg-[#15803d] text-white border-2 border-[#15803d] hover:bg-[#166534] transition shadow-md cursor-pointer flex items-center gap-2">
+          <span>📝</span> Note
+        </button>
+      </div>
+
+      <!-- PANNELLO DOMANDE -->
+      <div id="drawerDomande" class="drawer-grid">
+        <div class="drawer-inner">
+          <div class="study-card border-2 border-[#0f2942] p-5 mt-2 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+              <h3 class="font-display font-bold text-xl text-[#0f2942]">Domande di Ripasso — Lezione 1</h3>
+              <span class="text-xs text-slate-500">Clicca su una domanda per mostrare la risposta</span>
+            </div>
+            <div id="quizList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANNELLO NOTE (SINCRONIZZATO CON GOOGLE SHEETS) -->
+      <div id="drawerNote" class="drawer-grid">
+        <div class="drawer-inner">
+          <div class="study-card border-2 border-[#15803d] p-5 mt-2 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+              <h3 class="font-display font-bold text-xl text-[#14532d]">Note Personali — Lezione 1</h3>
+              <span id="noteStatus" class="text-xs font-medium text-slate-500">Pronto</span>
+            </div>
+            <textarea id="noteTextarea" rows="5" placeholder="Scrivi qui i tuoi appunti integrativi per la Lezione 1..." class="w-full rounded-xl border border-slate-300 bg-[#fffdf9] p-3.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#15803d]"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="loadNotesFromCloud()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                🔄 Ricarica dal Cloud
+              </button>
+              <button onclick="saveNotesToCloud()" id="btnSaveNotes" class="px-5 py-2 rounded-lg text-sm font-bold bg-[#15803d] text-white hover:bg-[#166534] transition shadow-sm cursor-pointer">
+                💾 Salva Note
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- MODAL 1: FONTE ORIGINALE SBOBINA (LENTE D'INGRANDIMENTO) -->
+  <div id="sourceModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'sourceModal')">
+    <div class="modal-box bg-[#fffdf9] border-2 border-[#0f2942] rounded-2xl max-w-2xl w-full max-h-[82vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-[#0f2942] text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span>🔍</span>
+          <h4 id="sourceModalTitle" class="font-display font-bold text-lg">Testo Originale Sbobina</h4>
+        </div>
+        <button onclick="closeModal('sourceModal')" class="text-slate-300 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+      </div>
+      <div id="sourceModalBody" class="p-5 overflow-y-auto text-sm text-slate-800 leading-relaxed whitespace-pre-line"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: TUTOR AI CONTESTUALE (VOCE + TESTO) -->
+  <div id="aiModal" class="modal-backdrop fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'aiModal')">
+    <div class="modal-box bg-[#fffdf9] border-2 border-[#4338ca] rounded-2xl max-w-2xl w-full max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0f2942] to-[#4338ca] text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span>✨</span>
+          <div>
+            <h4 id="aiModalTitle" class="font-display font-bold text-lg leading-tight">Tutor AI — Approfondimento</h4>
+            <span id="aiModalSubtitle" class="text-xs text-indigo-200 block">Contesto attivo sul riquadro selezionato</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleApiKeyBox()" title="Imposta API Key Gemini" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg transition cursor-pointer">🔑 API Key</button>
+          <button onclick="closeModal('aiModal')" class="text-slate-200 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <!-- Box opzionale per API Key Gemini (se aperto in locale offline) -->
+      <div id="apiKeyBox" class="hidden bg-indigo-50 border-b border-indigo-200 px-5 py-3 space-y-2">
+        <label class="text-xs font-semibold text-indigo-950 block">Chiave API Google Gemini (salvata solo nel tuo browser):</label>
+        <div class="flex gap-2">
+          <input type="password" id="geminiKeyInput" placeholder="Incolla qui la tua API key AIza..." class="flex-1 text-xs rounded-lg border border-indigo-300 px-3 py-1.5 bg-white" />
+          <button onclick="saveGeminiKey()" class="px-3 py-1.5 rounded-lg bg-[#4338ca] text-white text-xs font-bold cursor-pointer">Salva</button>
+        </div>
+      </div>
+
+      <!-- Area Chat / Risposta AI -->
+      <div id="aiChatHistory" class="p-5 overflow-y-auto flex-1 space-y-3 text-sm min-h-[180px]">
+        <div class="rounded-xl bg-indigo-50/80 border border-indigo-200 p-3.5 text-slate-700">
+          Chiedimi pure un chiarimento, un esempio pratico o una domanda d'esame su questo argomento (puoi scrivere oppure usare il <strong>microfono</strong>).
+        </div>
+      </div>
+
+      <!-- Barra Input Testo + Microfono -->
+      <div class="border-t border-slate-200 bg-slate-50 p-3.5 flex items-center gap-2">
+        <button id="btnMic" onclick="toggleSpeechRecognition()" title="Parla al microfono" class="w-10 h-10 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-rose-50 hover:border-rose-300 flex items-center justify-center shrink-0 transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </button>
+        <input type="text" id="aiQuestionInput" placeholder="Fai una domanda su questo argomento..." onkeydown="if(event.key==='Enter') askAiTutor()" class="flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4338ca]" />
+        <button onclick="askAiTutor()" id="btnSendAi" class="px-4 py-2.5 rounded-xl bg-[#4338ca] text-white font-semibold text-sm hover:bg-indigo-800 transition shrink-0 cursor-pointer">
+          Chiedi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURAZIONE GOOGLE SHEETS & GEMINI
+    // =========================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxX9uIq5MSptyU6kFEA_Mbi5aC6x96Hpv6mDJsEo9rqxeVdgZFO19pOE7SxipJQZzq/exec";
+    const LESSON_ID = "Lezione_1";
+
+    // =========================================================================
+    // 2. DATABASE BRANI ORIGINALI SBOBINA PER OGNI RIQUADRO
+    // =========================================================================
+    const SOURCES = {
+      colonna_prevenzione: {
+        title: "Colonna I — Prevenzione Collettiva",
+        text: "Far conoscere i principali aspetti strutturali (le mura), organizzativi, tecnologici, gestionali dell’assistenza sanitaria primaria (=assistenza territoriale), delle attività di prevenzione, dell’ospedale, incluse le problematiche poste dall’integrazione di tali servizi: quelle famose tre colonne che da sempre sono le colonne portanti del sistema sanitario, cioè prevenzione collettiva, ospedale e assistenza territoriale capillarizzata in qualsiasi sistema."
+      },
+      colonna_ospedale: {
+        title: "Colonna II — Ospedale",
+        text: "L'ospedale rappresenta una delle tre colonne portanti del sistema sanitario insieme alla prevenzione collettiva e all'assistenza territoriale capillarizzata. Il medico ospedaliero tradizionale fa medicina di attesa: aspetta il paziente che gli viene mandato dal pronto soccorso o che bussa perché ha bisogno di prestazioni per acuzie."
+      },
+      colonna_territorio: {
+        title: "Colonna III — Assistenza Territoriale",
+        text: "L'assistenza sanitaria primaria (= assistenza territoriale capillarizzata) è la colonna vicina alla comunità locale. La sfida del sistema sanitario è garantire l'integrazione tra prevenzione collettiva, ospedale e assistenza territoriale."
+      },
+      medicina_attesa: {
+        title: "Medicina d'Attesa",
+        text: "Il medico di attesa è colui che aspetta il paziente che prenota la visita o bussa al suo ambulatorio, è il medico ospedaliero che aspetta il paziente che gli viene mandato dal pronto soccorso o che appunto 'bussa' perché ha bisogno."
+      },
+      medicina_iniziativa: {
+        title: "Medicina d'Iniziativa e Caso Covid (Lombardia vs Veneto)",
+        text: "Il medico di comunità è colui che non fa solo medicina di attesa ma anche medicina di iniziativa: ha il compito di prevenire le malattie o evitarne il peggioramento. Medicina di iniziativa vuol dire entrare nelle case e reclutare i pazienti prima che diventino tali.\n\nDurante il Covid si è osservato uno scenario diverso in due regioni molto simili: Veneto e Lombardia. La mortalità dei medici di medicina generale e degli infermieri in Lombardia è stata 5/6 volte maggiore rispetto al Veneto per via del fatto che i medici lombardi, ormai vocati al management e all’elevata qualità dell’assistenza, si erano dimenticati le cose più semplici e scontate: dispositivi di protezione quando si visita un paziente, mascherine, igienizzanti per le mani."
+      },
+      algoritmo_priorita: {
+        title: "Algoritmo delle Priorità Sanitarie e L. 833/78",
+        text: "Con la legge 833 del '78 è stato istituito il SSN che sulla carta era perfetto: si affermava che il SSN dovesse occuparsi di tutti i bisogni sanitari della popolazione. Purtroppo, ci si è resi conto che questo risulta ad oggi impossibile e allora bisogna scegliere delle priorità da affrontare e altre cose da lasciare indietro, magari alle tasche del cittadino.\n\nLa priorità si calcola moltiplicando la MORBOSITÀ (incidenza e prevalenza) × L’IMPATTO SOCIALE (quanti morti, quante spese, quanti disagi comporta). Il terzo elemento che entra nell’algoritmo delle priorità è capire se abbiamo le capacità/fattibilità di affrontare questo problema, perché se non le abbiamo risulta inutile sprecare soldi e risorse."
+      },
+      bruco_foglia: {
+        title: "Sindrome del Bruco sulla Foglia",
+        text: "La sindrome del bruco sulla foglia è tipica di qualsiasi professione specialistica che a forza di studiare e di vivere sopra la foglia finisce col pensare che al mondo esistano solo le sue nervature (come il medico pensa che il mondo sia tutto nel suo ambulatorio o nella sua corsia dove lui è il dio). Ma la foglia è verde e mangiabile perché prende linfa da un ramo, quel ramo da un tronco e il tronco dalle radici impiantate su un terreno. Il bruco da solo non sopravvivrà."
+      },
+      orologio_svizzero: {
+        title: "Orologio Svizzero vs Organizzazione Sanitaria",
+        text: "Il prof. Di Stanislao afferma che in sanità vige l’organizzazione ovvero il lavorare insieme, come in un orologio svizzero. L’orologio è una piccola organizzazione complessa fatta di tante piccole componenti che insieme producono l’ora, ma differisce da un’organizzazione sanitaria che è formata da rotelline fatte da uomini pensanti che vogliono esercitare la loro libertà. La sfida è far sì che queste rotelline ruotino nel modo più omogeneo possibile nell’ambito di organizzazioni con raccordi orizzontali, verticali e matriciali."
+      },
+      budget: {
+        title: "Metodologia del Budget",
+        text: "Il budget è un pool di risorse monetizzabili e non che qualcuno ci mette a disposizione previa contrattazione, al fine di raggiungere un determinato obiettivo (il quale è da contrattare sulla base della fattibilità). Sia quali obiettivi perseguiamo sia chi mette a disposizione le risorse sono oggetto di contrattazione e condivisione: si chiama la metodologia del budget."
+      },
+      tre_e: {
+        title: "Public Health e le 3 E (Efficienza, Efficacia, Equità)",
+        text: "Public Health è l’insieme degli sforzi organizzativi che vanno dalla prevenzione della malattia alla promozione della salute, alla promozione di equità sociale in un contesto di sviluppo sostenibile.\n\nLe tre E che indicano la qualità del sistema sanitario sono: 1. Efficienza, 2. Efficacia, 3. Equità.\n• La sanità privata ha come criteri l’efficienza e l’efficacia, mentre l’equità non è un suo problema (è efficiente ed efficace con chi paga).\n• Il problema della sanità pubblica è mettere in gioco l’equità, cioè far sì che tutti abbiano le stesse opportunità di avere assistenza e raggiungere lo stesso livello di salute: problema sociale e politico, non solo sanitario."
+      },
+      interventi_storici: {
+        title: "Interventi Storici sulla Speranza di Vita",
+        text: "Gli interventi sanitari di maggior impatto nel diminuire le morti e aumentare la speranza di vita dalla seconda metà del 1800 sono stati:\n1. Controllo e trattamento delle acque: principale veicolo di malattie della catena oro-fecale.\n2. Vaccinazione: preferibile il convincimento rispetto all'imposizione.\n3. Terapia antibiotica: sulfamidici primi '900; penicillina scoperta negli anni '30 in America e arrivata da noi nel 1942-1945. Oggi rappresenta il più grande problema di sanità pubblica per l’antibiotico-resistenza."
+      },
+      dr_knock: {
+        title: "Dr. Knock (Il Trionfo della Medicina) e Conflitto d'Interessi",
+        text: "Nel film 'Il trionfo della medicina' il giovane dottor Knock confessa che 'la medicina è l’arte della conservazione del malato'. Secondo la critica sociologica, i medici non curano le malattie nell’interesse della società ma nell’interesse medico, perché evitando che la malattia uccida il paziente lo si fa invecchiare alimentando le malattie croniche (il proprio mercato). Bisogna riconoscere e attutire questo conflitto d'interessi guadagnando se il paziente sta bene, attraverso sapere, saper essere e saper fare."
+      },
+      economia_scarsita: {
+        title: "Economia Sanitaria e Scarsità di Risorse",
+        text: "L’economia studia le scelte in condizioni di scarsità di risorse (spazi fisici, personale, tecnologie, risorse finanziarie, tempo). Scegliere vuol dire preferire un’alternativa ed escludere le altre.\n\nIn sanità compare sempre il rapporto costi-rischi/benefici (dove rischi e benefici non sono tutti monetizzabili) per definire appropriatezza e sostenibilità, includendo anche il beneficio per la società."
+      },
+      beni_servizi: {
+        title: "Beni vs Servizi (Adam Smith e Telemedicina)",
+        text: "• Beni (Adam Smith, 'La ricchezza delle nazioni'): mezzi materiali per soddisfare i bisogni, tangibili, stoccabili in depositi, trasportabili a distanza; non prevedono la contemporanea presenza di chi li produce e chi li riceve. Possono essere materiali o immateriali (conoscenza).\n• Servizi: prestazioni immateriali (es. visita medica). Necessitano della contemporanea presenza del fruitore e dell’erogatore del servizio; la telemedicina scardina questo principio."
+      },
+      bisogno_domanda_offerta: {
+        title: "Bisogno, Domanda e Offerta",
+        text: "• Bisogno: differenza tra ciò che si prova e ciò che sarebbe desiderabile. La percezione aumenta con la cultura e con l'esempio (es. protesi d’anca che sostituisce il bastone).\n• Domanda: richiesta di intervento, collegamento tra bisogno e offerta. Perché il bisogno diventi domanda occorre conoscere che esiste l'offerta e che sia accessibile (geograficamente ed economicamente).\n• Offerta: assistenza (beni, strutture, servizi) disponibile per eliminare totalmente o parzialmente i bisogni."
+      },
+      scambio_finanziario_economico: {
+        title: "Scambio, Mercante, Banca e Finanziario vs Economico",
+        text: "Lo scambio nasce come baratto (richiede contemporaneità dei bisogni). Il mercante media tra chi vuole un bene e chi lo vende. La banca supera tempo e spazio gestendo virtualmente bisogni e disponibilità.\n\nQuando si parla di finanza si parla solo di soldi (scambio finanziario = scambio di denaro); quando si parla di valore economico si includono anche tempo e risorse umane (scambio economico = denaro contro risorse)."
+      },
+      evoluzione_moneta: {
+        title: "Evoluzione del Bene di Scambio e della Moneta",
+        text: "Il bene di scambio deve avere dimensioni piccole e costanti, non deperibilità e valore riconosciuto: conchiglie, sale, poi oro. Re Creso creò le prime monete auree. Sallustio Bandini a Siena inventò la lettera di cambio (antenata dell'assegno) per viaggiare senza rischiare furti d'oro. Il re della Cina introdusse la banconota cartacea. Infine, il presidente Nixon scollegò il dollaro dalle riserve d'oro di Fort Knox, legando il valore della moneta alla potenza economica dello Stato."
+      },
+      grandezze_economiche: {
+        title: "Spesa, Costo, Prezzo, Ricavo, Utile, Risparmio, Lucro",
+        text: "• Spesa: esborso monetario per acquisire un bene, servizio o fattore produttivo.\n• Costo: consumo di risorse (anche non monetarie) per produrre un'attività.\n• Prezzo: costo di produzione + guadagno (vendere sottocosto è possibile solo temporaneamente per spiazzare la concorrenza).\n• Ricavo: valore totale delle entrate | Utile: differenza tra ricavi e costi.\n• Guadagno/Profitto: reddito positivo | Risparmio: reddito non immediatamente utilizzato | Lucro: guadagno conseguito illegalmente."
+      },
+      tipologie_costi: {
+        title: "Classificazione dei Costi",
+        text: "• Speciali (diretti): specifici per una determinata produzione.\n• Comuni (indiretti): relativi a tutto il sistema produttivo, da ripartire sull'unità di prodotto.\n• Fissi: costanti al variare della produzione (affitti, corrente, segretari).\n• Variabili: variano con la quantità prodotta (mascherine, siringhe).\n• Totali = Fissi + Variabili | Medio = Costo totale / N° prodotti | Unitario = Diretto + quota ripartita indiretto.\n• Marginale: aumento per ogni unità di produzione (es. oltre le 10 visite al giorno i costi fissi sono già coperti)."
+      },
+      attori_economia: {
+        title: "Attori e Funzioni dell'Economia",
+        text: "• Famiglie: portano bisogni (consumano) e immettono sul mercato lavoratori, terra, beni e capitali.\n• Imprese: producono beni e servizi (la ASL è un'impresa) acquistando fattori produttivi.\n• Tre figure: chi possiede i mezzi di produzione (banca, capitalista, Stato), chi lavora (operaio, chirurgo) e chi organizza (imprenditori, manager). Il libero professionista riunisce tutte e tre le funzioni."
+      },
+      liberismo_socialismo: {
+        title: "Liberismo, Socialismo, Norberto Bobbio e Rerum Novarum",
+        text: "• Economia Liberista (USA, Svizzera): prezzi stabiliti dalla contrattazione di mercato; lo Stato tutela la concorrenza con l'antitrust; espone al rischio inflazione.\n• Economia Socialista (Marx ed Engels): proprietà statale dei mezzi, economie pianificate (es. numero di TAC annue stabilito dallo Stato), prezzi basati sui costi di produzione, assenza di inflazione.\n• Norberto Bobbio: 'Libertà ed uguaglianza non sono (purtroppo) amiche inseparabili'; la buona politica cerca l'equilibrio tra le due, come tentò anche l'enciclica Rerum Novarum a fine '800."
+      },
+      monopolio_monopsonio: {
+        title: "Monopolio e Monopsonio (ASL ed ESTAR)",
+        text: "• Monopolio: esiste un solo produttore (o più produttori che fanno cartello) che decide il prezzo di un bene/servizio essenziale (es. vecchio monopolio statale del sale o delle sigarette).\n• Monopsonio: esistono tanti produttori ma un solo compratore che decide quantità e prezzo tramite gara (es. la ASL, o in Toscana ESTAR, ente unico regionale che concentra gli acquisti sanitari)."
+      },
+      anomalie_sanita: {
+        title: "Le 6 Anomalie del Mercato nella Sanità",
+        text: "1. Asimmetria informativa: il paziente non conosce il linguaggio medico né sa giudicare la qualità tecnica (la valuta da cibo o pulizia). Nasce il rapporto di agenzia (fiducia, simile all'agente di viaggi); il rischio di prescrizione interessata è il comparaggio (illegale).\n2. Impossibilità decisionale in urgenza: in emergenza non c'è libera scelta di mercato.\n3. Domanda mediata da un agente: un terzo decide la prestazione e il costo.\n4. Difficoltà nel definire la guarigione: l'Ordine dei medici vieta di subordinare il pagamento al risultato della cura.\n5. Domanda tendenzialmente infinita: risolta una patologia (es. infezioni con antibiotici), si allunga la vita e ne emergono altre (es. diabete).\n6. Salute come bene primario: lo Stato ha interesse che i cittadini siano sani per lavorare e pagare le tasse."
+      }
+    };
+
+    // =========================================================================
+    // 3. DOMANDE DI RIPASSO (NASCOSTE DI DEFAULT)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        q: "1. Che differenza c'è tra medicina d'attesa e medicina d'iniziativa, e cosa insegna il confronto Covid tra Lombardia e Veneto?",
+        a: "La medicina d'attesa (ospedaliera/tradizionale) aspetta che il paziente si presenti con un sintomo; la medicina d'iniziativa recluta proattivamente la popolazione per prevenire la malattia o il suo aggravamento. Nel Covid, la mortalità di MMG e infermieri in Lombardia è stata 5-6 volte superiore al Veneto perché l'approccio era sbilanciato sul management ospedaliero e mancavano inizialmente i DPI di base sul territorio."
+      },
+      {
+        q: "2. Come si calcola l'algoritmo delle priorità sanitarie e perché ha superato l'impostazione originaria della L. 833/78?",
+        a: "Priorità = Morbosità (incidenza e prevalenza) × Impatto sociale (mortalità, costi, disagi) × Fattibilità (capacità di intervento). La L. 833/78 prevedeva idealmente di coprire tutti i bisogni sanitari, ma la scarsità delle risorse impone di selezionare le priorità sostenibili."
+      },
+      {
+        q: "3. Quali sono le '3 E' della sanità e perché l'Equità distingue la sanità pubblica da quella privata?",
+        a: "Efficienza (massimi risultati con minime risorse), Efficacia (raggiungimento dell'obiettivo di salute) ed Equità (pari opportunità di accesso e salute per tutti). La sanità privata persegue efficienza ed efficacia verso chi paga, mentre la sanità pubblica deve garantire anche l'equità."
+      },
+      {
+        q: "4. Cosa distingue un Bene da un Servizio e perché la telemedicina rappresenta un'eccezione?",
+        a: "Il bene (Adam Smith) è tangibile, stoccabile e separato tra produzione e consumo (es. farmaco). Il servizio è immateriale e richiede la contemporanea presenza di erogatore e fruitore (es. visita medica); la telemedicina scardina questo principio eliminando la compresenza fisica."
+      },
+      {
+        q: "5. Qual è la differenza tra scambio finanziario e scambio economico, e tra spesa, costo e prezzo?",
+        a: "Lo scambio finanziario riguarda solo il denaro; lo scambio economico scambia denaro contro risorse (inclusi tempo e lavoro). La spesa è l'esborso monetario per acquistare fattori; il costo è il valore delle risorse consumate per produrre; il prezzo è Costo + Guadagno."
+      },
+      {
+        q: "6. Come si distinguono costi fissi, costi variabili e costo/beneficio marginale?",
+        a: "I costi fissi non variano con il volume prodotto (affitto, segretari); i costi variabili aumentano con le prestazioni (siringhe, mascherine). Il costo/beneficio marginale è la variazione legata a una unità aggiuntiva di produzione (es. superate le visite necessarie a coprire i costi fissi, ogni visita extra genera guadagno netto)."
+      },
+      {
+        q: "7. Che differenza c'è tra Monopolio e Monopsonio (con riferimento ad ASL ed ESTAR)?",
+        a: "Nel monopolio c'è un solo produttore che fissa il prezzo di un bene essenziale; nel monopsonio ci sono molti produttori ma un solo compratore che stabilisce quantità e prezzo tramite gara (es. ASL o ESTAR in Toscana)."
+      },
+      {
+        q: "8. Elenca le 6 anomalie del mercato nella sanità, spiegando il concetto di agenzia, il comparaggio e il divieto di parcella a risultato.",
+        a: "1) Asimmetria informativa (il medico agisce come agente fiduciario del paziente; il comparaggio è l'accordo illecito per prescrivere farmaci in cambio di vantaggi economici); 2) Impossibilità di scelta in urgenza; 3) Domanda mediata da un agente; 4) Difficoltà nel definire la guarigione (l'Ordine vieta di subordinare la parcella all'esito della cura); 5) Domanda infinita; 6) Salute come bene primario per lo Stato."
+      }
+    ];
+
+    // =========================================================================
+    // 4. INIZIALIZZAZIONE UI (ICONE LENTE & AI SU OGNI CARD + QUIZ)
+    // =========================================================================
+    let currentAiTopicKey = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Popola le due iconcine (Lente + AI) su ogni riquadro con data-topic
+      document.querySelectorAll("[data-topic]").forEach(card => {
+        const key = card.getAttribute("data-topic");
+        const isDark = card.querySelector(".card-actions")?.getAttribute("data-dark") === "true";
+        const container = card.querySelector(".card-actions");
+        if (!container || !SOURCES[key]) return;
+
+        const btnSourceClass = isDark
+          ? "bg-white/15 text-amber-300 hover:bg-white/25"
+          : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300";
+
+        const btnAiClass = isDark
+          ? "bg-indigo-500/40 text-white hover:bg-indigo-500/60 border border-indigo-300/40"
+          : "bg-indigo-50 text-[#4338ca] hover:bg-indigo-100 border border-indigo-200";
+
+        container.innerHTML = `
+          <div class="inline-flex items-center gap-1.5">
+            <button onclick="openSourceModal('${key}')" title="Leggi sbobina originale" class="icon-pill ${btnSourceClass}" aria-label="Leggi sbobina originale">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+            </button>
+            <button onclick="openAiModal('${key}')" title="Chiedi all'AI su questo argomento" class="icon-pill ${btnAiClass}" aria-label="Chiedi all'AI">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+                <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"></path>
+              </svg>
+            </button>
+          </div>
+        `;
+      });
+
+      // Popola domande
+      const quizList = document.getElementById("quizList");
+      QUIZ_DATA.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "rounded-xl border border-slate-200 bg-slate-50/80 overflow-hidden";
+        div.innerHTML = `
+          <button onclick="toggleQuizAnswer(${idx})" class="w-full text-left px-4 py-3 font-semibold text-sm text-[#0f2942] hover:bg-slate-100 transition flex items-center justify-between gap-3 cursor-pointer">
+            <span>${item.q}</span>
+            <span id="quizIcon_${idx}" class="text-xs font-bold px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-600 shrink-0">Mostra</span>
+          </button>
+          <div id="quizAns_${idx}" class="drawer-grid">
+            <div class="drawer-inner">
+              <div class="px-4 py-3 bg-emerald-50/80 border-t border-emerald-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                ${item.a}
+              </div>
+            </div>
+          </div>
+        `;
+        quizList.appendChild(div);
+      });
+
+      // Carica eventuali note locali o dal cloud
+      const localDraft = localStorage.getItem("notes_" + LESSON_ID);
+      if (localDraft) document.getElementById("noteTextarea").value = localDraft;
+      loadNotesFromCloud();
+    });
+
+    // =========================================================================
+    // 5. GESTIONE MODAL FONTE ORIGINALE (LENTE)
+    // =========================================================================
+    function openSourceModal(key) {
+      const data = SOURCES[key];
+      if (!data) return;
+      document.getElementById("sourceModalTitle").textContent = data.title;
+      document.getElementById("sourceModalBody").textContent = data.text;
+      document.getElementById("sourceModal").classList.add("active");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("active");
+      if (id === "aiModal" && recognition && isRecording) {
+        recognition.stop();
+      }
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("sourceModal");
+        closeModal("aiModal");
+      }
+    });
+
+    // =========================================================================
+    // 6. TUTOR AI CONTESTUALE (VOCE + TESTO)
+    // =========================================================================
+    function openAiModal(key) {
+      currentAiTopicKey = key;
+      const data = SOURCES[key];
+      document.getElementById("aiModalTitle").textContent = "Tutor AI — " + data.title;
+      document.getElementById("aiModalSubtitle").textContent = "Pronto a rispondere sul contenuto di questo riquadro";
+      document.getElementById("aiChatHistory").innerHTML = `
+        <div class="rounded-xl bg-indigo-50/90 border border-indigo-200 p-3.5 text-slate-700 text-xs sm:text-sm">
+          Sto guardando il riquadro <strong>"${data.title}"</strong>. Fammi pure una domanda scritta oppure premi il <strong>microfono</strong> per parlare!
+        </div>
+      `;
+      document.getElementById("aiQuestionInput").value = "";
+      document.getElementById("aiModal").classList.add("active");
+      setTimeout(() => document.getElementById("aiQuestionInput").focus(), 120);
+    }
+
+    function toggleApiKeyBox() {
+      const box = document.getElementById("apiKeyBox");
+      box.classList.toggle("hidden");
+      const saved = localStorage.getItem("gemini_api_key") || "";
+      document.getElementById("geminiKeyInput").value = saved;
+    }
+
+    function saveGeminiKey() {
+      const val = document.getElementById("geminiKeyInput").value.trim();
+      localStorage.setItem("gemini_api_key", val);
+      document.getElementById("apiKeyBox").classList.add("hidden");
+      appendAiMessage("system", "Chiave API salvata correttamente nel browser.");
+    }
+
+    function appendAiMessage(role, text, speakable = false) {
+      const history = document.getElementById("aiChatHistory");
+      const wrap = document.createElement("div");
+
+      if (role === "user") {
+        wrap.className = "flex justify-end";
+        wrap.innerHTML = `<div class="rounded-2xl rounded-tr-sm bg-[#4338ca] text-white px-4 py-2.5 max-w-[85%] text-xs sm:text-sm shadow-xs">${escapeHtml(text)}</div>`;
+      } else if (role === "system") {
+        wrap.innerHTML = `<div class="rounded-xl bg-amber-50 border border-amber-200 text-amber-900 px-3.5 py-2 text-xs">${escapeHtml(text)}</div>`;
+      } else {
+        const cleanId = "msg_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        wrap.className = "flex flex-col items-start gap-1";
+        wrap.innerHTML = `
+          <div id="${cleanId}" class="rounded-2xl rounded-tl-sm bg-white border border-slate-300 text-slate-800 px-4 py-3 max-w-[92%] text-xs sm:text-sm leading-relaxed shadow-xs whitespace-pre-line">${escapeHtml(text)}</div>
+          ${speakable ? `<button onclick="speakText('${cleanId}')" class="text-[11px] font-semibold text-[#4338ca] hover:underline px-1 cursor-pointer">🔊 Ascolta risposta</button>` : ""}
+        `;
+      }
+      history.appendChild(wrap);
+      history.scrollTop = history.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function speakText(elementId) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const text = document.getElementById(elementId)?.textContent || "";
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "it-IT";
+      utter.rate = 1.03;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Riconoscimento Vocale (Web Speech API)
+    let recognition = null;
+    let isRecording = false;
+
+    function toggleSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        appendAiMessage("system", "Il riconoscimento vocale non è supportato da questo browser. Usa la dettatura della tastiera o scrivi nel campo.");
+        return;
+      }
+
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRec();
+      recognition.lang = "it-IT";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      const btnMic = document.getElementById("btnMic");
+
+      recognition.onstart = () => {
+        isRecording = true;
+        btnMic.classList.add("mic-recording");
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("aiQuestionInput").value = transcript;
+        askAiTutor();
+      };
+
+      recognition.onerror = () => {
+        isRecording = false;
+        btnMic.classList.remove("mic-recording");
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        btnMic.classList.remove("mic-recording");
+      };
+
+      recognition.start();
+    }
+
+    async function askAiTutor() {
+      const input = document.getElementById("aiQuestionInput");
+      const question = input.value.trim();
+      if (!question || !currentAiTopicKey) return;
+
+      input.value = "";
+      appendAiMessage("user", question);
+
+      const topicData = SOURCES[currentAiTopicKey];
+      const apiKey = localStorage.getItem("gemini_api_key") || "";
+      const btnSend = document.getElementById("btnSendAi");
+      btnSend.disabled = true;
+      btnSend.textContent = "...";
+
+      const systemInstruction = `Sei un tutor universitario esperto di Sanità Pubblica ed Economia Sanitaria. Rispondi in italiano in modo chiaro, sintetico, didattico e mirato per preparare l'esame orale, basandoti sul seguente estratto della sbobina del professore:\n\nArgomento: ${topicData.title}\nTesto sbobina: ${topicData.text}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: question }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      try {
+        let response = null;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (response.ok) break;
+          await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+        }
+
+        if (!response || !response.ok) {
+          throw new Error("API non raggiungibile o chiave mancante");
+        }
+
+        const result = await response.json();
+        const answer = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (answer) {
+          appendAiMessage("ai", answer, true);
+        } else {
+          throw new Error("Risposta vuota");
+        }
+      } catch (err) {
+        appendAiMessage(
+          "system",
+          "Per usare il Tutor AI dal file scaricato sul tuo dispositivo, clicca su '🔑 API Key' in alto a destra e inserisci una chiave gratuita di Google AI Studio (oppure usalo direttamente nell'anteprima qui in chat)."
+        );
+      } finally {
+        btnSend.disabled = false;
+        btnSend.textContent = "Chiedi";
+      }
+    }
+
+    // =========================================================================
+    // 7. GESTIONE DRAWER DOMANDE E NOTE + SYNC GOOGLE SHEETS
+    // =========================================================================
+    function toggleSection(drawerId, btnId) {
+      const drawer = document.getElementById(drawerId);
+      const isOpen = drawer.classList.toggle("open");
+      if (isOpen) {
+        setTimeout(() => drawer.scrollIntoView({ behavior: "smooth", block: "nearest" }), 120);
+      }
+    }
+
+    function toggleQuizAnswer(idx) {
+      const ans = document.getElementById("quizAns_" + idx);
+      const icon = document.getElementById("quizIcon_" + idx);
+      const open = ans.classList.toggle("open");
+      icon.textContent = open ? "Nascondi" : "Mostra";
+    }
+
+    async function loadNotesFromCloud() {
+      const status = document.getElementById("noteStatus");
+      status.textContent = "Sincronizzazione in corso...";
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?lezione=${encodeURIComponent(LESSON_ID)}`);
+        const data = await res.json();
+        if (data && typeof data.testo === "string") {
+          document.getElementById("noteTextarea").value = data.testo;
+          localStorage.setItem("notes_" + LESSON_ID, data.testo);
+          status.textContent = "Sincronizzato con Google Sheets ✓";
+        }
+      } catch (e) {
+        status.textContent = "Modalità offline (salvato sul dispositivo)";
+      }
+    }
+
+    async function saveNotesToCloud() {
+      const text = document.getElementById("noteTextarea").value;
+      const status = document.getElementById("noteStatus");
+      const btn = document.getElementById("btnSaveNotes");
+
+      localStorage.setItem("notes_" + LESSON_ID, text);
+      btn.disabled = true;
+      btn.textContent = "Salvataggio...";
+      status.textContent = "Invio a Google Sheets...";
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ lezione: LESSON_ID, testo: text })
+        });
+        status.textContent = "Salvato su Google Sheets ✓ (" + new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) + ")";
+      } catch (e) {
+        status.textContent = "Errore di rete: salvato solo in locale";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Salva Note";
+      }
+    }
+  </script>
+</body>
+</html>
